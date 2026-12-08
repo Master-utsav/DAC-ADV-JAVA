@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in — hamzaMarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #06070a;
+      --bg-card: rgba(15, 19, 28, 0.84);
+      --bg-input: #0a0d14;
+      --ink-primary: #f5f7fa;
+      --ink-secondary: #9aa4b2;
+      --ink-muted: #667085;
+      --accent: #635bff;
+      --accent-hover: #7a73ff;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --shadow-lg: 0 30px 70px -15px rgba(0, 0, 0, 0.8),
+                   0 0 0 1px rgba(255, 255, 255, 0.05);
+      --radius-md: 10px;
+      --radius-lg: 18px;
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink-primary);
+      background-color: var(--bg-base);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 45% at 20% 10%, rgba(99, 91, 255, 0.2) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 40% at 85% 20%, rgba(0, 212, 255, 0.13) 0%, transparent 62%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #635bff 0%, #00d4ff 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(99, 91, 255, 0.42);
+    }
+
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 2.5rem 2.25rem;
+    }
+
+    .auth-header {
+      margin-bottom: 1.85rem;
+    }
+
+    .auth-header h1 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .auth-header p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #d0d7e2;
+      margin-bottom: 0.48rem;
+    }
+
+    .form-input {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.78rem 0.95rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .form-input::placeholder {
+      color: #525d70;
+    }
+
+    .form-input:hover {
+      border-color: var(--border-hover);
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.22);
+    }
+
+    .below-password-link {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -0.55rem;
+      margin-bottom: 1.6rem;
+      font-size: 0.86rem;
+    }
+
+    .below-password-link a {
+      color: #8f89ff;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .below-password-link a:hover {
+      color: #b4b0ff;
+      text-decoration: underline;
+    }
+
+    .btn-submit {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #635bff 0%, #5248ff 100%);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.86rem 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(99, 91, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #746cff 0%, #635bff 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(99, 91, 255, 0.45);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .auth-card {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">h</span>
+      <span>hamzaMarket</span>
+    </a>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <div class="auth-header">
+        <h1>Sign in to your account</h1>
+        <p>Welcome back to hamzaMarket</p>
+      </div>
+
+      <form action="login" method="post">
+        <div class="form-group">
+          <label for="userNameOrEmail" class="form-label">Username or Email</label>
+          <input
+            type="text"
+            id="userName"
+            name="userNameOrEmail"
+            class="form-input"
+            placeholder="Enter your username or email"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="below-password-link">
+          <a href="signup.html">Create an account</a>
+        </div>
+
+        <button type="submit" class="btn-submit">Log in</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
