@@ -206,16 +206,11 @@
                         
         
         <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs" pattern="%h %l %u %t &quot;%r&quot; %s %b" prefix="localhost_access_log" suffix=".txt"/>
-<<<<<<< HEAD
                       
       
-      <Context docBase="VivekDDemo" path="/VivekDDemo" reloadable="true" source="org.eclipse.jst.jee.server:VivekDDemo"/></Host>
+      <Context docBase="HamzaMarket" path="/HamzaMarket" reloadable="true" source="org.eclipse.jst.jee.server:HamzaMarket"/></Host>
                 
     
-=======
-
-      <Context docBase="WebServletDemo" path="/WebServletDemo" reloadable="true" source="org.eclipse.jst.jee.server:WebServletDemo"/><Context docBase="VivekDDemo" path="/VivekDDemo" reloadable="true" source="org.eclipse.jst.jee.server:VivekDDemo"/><Context docBase="HamzaMarket" path="/HamzaMarket" reloadable="true" source="org.eclipse.jst.jee.server:HamzaMarket"/></Host>
->>>>>>> 9a4ae3f47554dd080f8b226c510cb92ebc4f8050
     </Engine>
           
   

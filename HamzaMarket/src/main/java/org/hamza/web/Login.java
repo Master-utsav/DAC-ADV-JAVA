@@ -6,6 +6,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import org.hamza.pojo.User;
+
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
@@ -15,18 +17,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-/**
- * Servlet implementation class Login
- */
 @WebServlet("/login")
 public class Login extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
-	
-	private final String ps1 = "SELECT * FROM user WHERE (userName=? or email=?) and password=?";
+	private static final String ps1 = "SELECT * FROM user WHERE (userName=? or email=?) and password=?";
 	
 	Connection connection;
 	PreparedStatement ps;
@@ -55,7 +50,6 @@ public class Login extends HttpServlet {
 			return;
 		}
 		
-		
 		try {
 			ps.setString(1, userNameOrEmail);
 			ps.setString(2, userNameOrEmail);
@@ -65,12 +59,12 @@ public class Login extends HttpServlet {
 			
 			if(rs.next()) {
 				HttpSession session = request.getSession();
-				if(session.equals(null)) {
-					session.setAttribute("userId", rs.getString("userId"));
-					session.setAttribute("userName", rs.getString("userName"));
-					session.setAttribute("email", rs.getString("email"));
-					session.setAttribute("role", rs.getString("role"));
-				}
+				User user = new User(rs.getInt("userId"), 
+						rs.getString("userName"), 
+						rs.getString("email"), 
+						rs.getString("role"));
+				
+				session.setAttribute("user", user);
 				response.sendRedirect("products");
 			}
 		} catch (SQLException | IOException e) {

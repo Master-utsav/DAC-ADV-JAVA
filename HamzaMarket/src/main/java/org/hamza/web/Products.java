@@ -32,19 +32,18 @@ public class Products extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        // 1. Authenticate via include (not forward)
+      
         RequestDispatcher dispatcher = request.getRequestDispatcher("/authenticate");
         dispatcher.include(request, response);
 
-        boolean isAuthenticated = Boolean.TRUE.equals(request.getAttribute("isAuthenticated"));
-        boolean isAdmin = Boolean.TRUE.equals(request.getAttribute("isAdmin"));
+        boolean isAuthenticated = request.getAttribute("isAuthenticated").equals(Boolean.TRUE);
+        boolean isAdmin = request.getAttribute("isAdmin").equals(Boolean.TRUE);
 
-//        if (!isAuthenticated) {
-//            response.sendRedirect("login.html");
-//            return;
-//        }
-
-        // Optional category filter from sidebar (?categoryId=1)
+        if (!isAuthenticated) {
+            response.sendRedirect("login.html");
+            return;
+        }
+        
         String categoryParam = request.getParameter("categoryId");
         Integer selectedCategoryId = null;
         if (categoryParam != null && !categoryParam.isBlank()) {
