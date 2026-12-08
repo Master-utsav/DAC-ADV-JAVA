@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hamzaMarket — Modern Online Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #06070a;
+      --bg-elevated: #0d1017;
+      --bg-card: rgba(16, 20, 29, 0.78);
+      --ink-primary: #f5f7fa;
+      --ink-secondary: #9aa4b2;
+      --ink-muted: #667085;
+      --accent: #635bff;
+      --accent-hover: #7a73ff;
+      --accent-glow: rgba(99, 91, 255, 0.35);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --shadow-lg: 0 30px 70px -15px rgba(0, 0, 0, 0.75),
+                   0 0 0 1px rgba(255, 255, 255, 0.06);
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink-primary);
+      background-color: var(--bg-base);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Ambient Stripe-style dark mesh glow */
+    .hero-wrapper {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 6rem;
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      height: 680px;
+      background:
+        radial-gradient(ellipse 55% 45% at 15% 12%, rgba(99, 91, 255, 0.24) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 85% 18%, rgba(0, 212, 255, 0.16) 0%, transparent 62%),
+        radial-gradient(ellipse 45% 40% at 50% 60%, rgba(169, 96, 238, 0.12) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      height: 620px;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #635bff 0%, #00d4ff 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      box-shadow: 0 0 22px rgba(99, 91, 255, 0.45);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.62rem 1.25rem;
+      border-radius: var(--radius-pill);
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-hover);
+    }
+
+    .btn-light {
+      color: #06070a;
+      background-color: #ffffff;
+      border: 1px solid transparent;
+    }
+
+    .btn-light:hover {
+      background-color: #e5e7eb;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, #635bff 0%, #5248ff 100%);
+      padding: 0.88rem 1.75rem;
+      font-size: 0.975rem;
+      box-shadow: 0 10px 28px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #746cff 0%, #635bff 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(99, 91, 255, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 3.75rem;
+      padding-top: 4rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: rgba(99, 91, 255, 0.12);
+      border: 1px solid rgba(99, 91, 255, 0.28);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #c4c1ff;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00d4ff;
+      box-shadow: 0 0 10px #00d4ff;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.7vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #ffffff 0%, #c8d1e0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 495px;
+      margin-bottom: 2.35rem;
+      line-height: 1.7;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .link-subtle {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #d0d7e2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.2rem;
+      transition: color 0.18s ease;
+    }
+
+    .link-subtle:hover {
+      color: #ffffff;
+    }
+
+    /* Floating Glassmorphic Preview Card */
+    .preview-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 1.6rem;
+      position: relative;
+    }
+
+    .preview-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(99, 91, 255, 0.22), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.05rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-title {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .role-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.22);
+      padding: 0.24rem 0.68rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .mock-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 0.85rem;
+    }
+
+    .mock-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .thumb-1 {
+      background: linear-gradient(135deg, #635bff, #00d4ff);
+    }
+
+    .thumb-2 {
+      background: linear-gradient(135deg, #a855f7, #635bff);
+    }
+
+    .mock-meta {
+      flex: 1;
+    }
+
+    .mock-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .mock-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+    }
+
+    .mock-price {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .mock-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.25rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .mock-total-label {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .mock-total-value {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .mock-checkout-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #06070a;
+      background: #ffffff;
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.18s ease;
+    }
+
+    .mock-checkout-pill:hover {
+      background: #e5e7eb;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 4.5rem 0 5.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #8f89ff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      max-width: 580px;
+      margin-bottom: 3rem;
+      line-height: 1.18;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .feature-card {
+      padding: 1.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      background: #111520;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(99, 91, 255, 0.12);
+      border: 1px solid rgba(99, 91, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* Bottom Callout */
+    .cta-banner-section {
+      padding: 0 0 5.5rem;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #101422 0%, #0c0f18 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 3.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -100px;
+      top: -150px;
+      background: radial-gradient(circle, rgba(99, 91, 255, 0.32) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.45rem;
+      color: #ffffff;
+    }
+
+    .cta-banner p {
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+      max-width: 500px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      background: #040507;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+        padding-top: 2.25rem;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2.5rem 1.75rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-actions {
+        gap: 0.45rem;
+      }
+
+      .btn {
+        padding: 0.52rem 0.95rem;
+        font-size: 0.85rem;
+      }
+
+      .btn-primary {
+        padding: 0.82rem 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero-wrapper">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <div class="container">
+      <!-- Navigation Bar -->
+      <header class="navbar">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">h</span>
+          <span>hamzaMarket</span>
+        </a>
+
+        <nav class="nav-actions" aria-label="Account navigation">
+          <a href="login.html" class="btn btn-ghost">Log in</a>
+          <a href="signup.html" class="btn btn-light">Sign up</a>
+        </nav>
+      </header>
+
+      <!-- Hero Section -->
+      <main class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Curated online shopping</span>
+          </div>
+
+          <h1>Shopping designed for speed, clarity, and comfort.</h1>
+
+          <p>
+            Discover quality products added directly by store admins, add your favorites to the cart in one click, and breeze through a distraction-free checkout.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="products" class="btn btn-primary">
+              Explore Products <span class="btn-arrow">&rarr;</span>
+            </a>
+            <a href="signup.html" class="link-subtle">
+              Create an account <span class="btn-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Dark Glassmorphic Storefront Preview -->
+        <aside class="preview-card" aria-label="Storefront preview">
+          <div class="preview-header">
+            <span class="preview-title">hamzaMarket Cart Preview</span>
+            <span class="role-pill">Instant Checkout</span>
+          </div>
+
+          <div class="mock-item">
+            <img src="https://www.ikea.com/in/en/images/products/naevlinge-led-desk-lamp-green__1496520_pe1005508_s5.jpg" height="50px" width="50px"  style="border-radius: 10px;" />
+            <div class="mock-meta">
+              <div class="mock-name">Minimal Desk Lamp</div>
+              <div class="mock-sub">In stock &middot; Ready to ship</div>
+            </div>
+            <div class="mock-price">&#8377;1,499</div>
+          </div>
+
+          <div class="mock-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzmyjf1Uj8ew3Is-nSzwbzhSCPFWM5rmy0AxqQSrD4pw&s=10" height="50px" width="50px"  style="border-radius: 10px;" />
+            <div class="mock-meta">
+              <div class="mock-name">Wireless Studio Headphones</div>
+              <div class="mock-sub">In stock &middot; Free delivery</div>
+            </div>
+            <div class="mock-price">&#8377;3,299</div>
+          </div>
+
+          <div class="mock-footer">
+            <div>
+              <span class="mock-total-label">Estimated Total</span>
+              <span class="mock-total-value">&#8377;4,798</span>
+            </div>
+            <a href="products" class="mock-checkout-pill">Shop Now &rarr;</a>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <!-- Feature Highlights -->
+  <section class="features">
+    <div class="container">
+      <div class="section-eyebrow">Built for everyone</div>
+      <h2 class="section-heading">A refined storefront for shoppers and effortless control for admins.</h2>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">&#128717;</div>
+          <h3>Browse Curated Products</h3>
+          <p>Explore a clean, organized catalog where every listing is clear, up-to-date, and easy to compare.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">&#128722;</div>
+          <h3>Smooth Cart &amp; Checkout</h3>
+          <p>Add items to your cart effortlessly and complete your order through a fast, straightforward checkout flow.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">&#9881;</div>
+          <h3>Role-Based Access</h3>
+          <p>Dedicated <strong>USER</strong> and <strong>ADMIN</strong> workflows let store managers add products while shoppers focus on buying.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="cta-banner-section">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>Ready to see what's in store?</h2>
+          <p>Jump straight into the catalog and start building your cart on hamzaMarket.</p>
+        </div>
+        <a href="products" class="btn btn-primary">
+          Explore Products <span class="btn-arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 hamzaMarket. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="products">Products</a>
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Sign up</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
