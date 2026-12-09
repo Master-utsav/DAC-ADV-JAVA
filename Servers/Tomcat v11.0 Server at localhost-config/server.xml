@@ -136,7 +136,7 @@
              Note: The pattern used is equivalent to using pattern="common" -->
         <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs" pattern="%h %l %u %t &quot;%r&quot; %s %b" prefix="localhost_access_log" suffix=".txt"/>
 
-      <Context docBase="WebServletDemo" path="/WebServletDemo" reloadable="true" source="org.eclipse.jst.jee.server:WebServletDemo"/><Context docBase="VivekDDemo" path="/VivekDDemo" reloadable="true" source="org.eclipse.jst.jee.server:VivekDDemo"/><Context docBase="HamzaMarket" path="/HamzaMarket" reloadable="true" source="org.eclipse.jst.jee.server:HamzaMarket"/></Host>
+      <Context docBase="OnlineMarket" path="/OnlineMarket" reloadable="true" source="org.eclipse.jst.jee.server:OnlineMarket"/></Host>
     </Engine>
   </Service>
 </Server>
