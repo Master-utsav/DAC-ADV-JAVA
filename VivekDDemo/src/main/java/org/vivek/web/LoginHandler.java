@@ -54,7 +54,7 @@ public class LoginHandler extends HttpServlet {
 				
 				if(rs.next()) {
 					if(username.equals(rs.getString(1)) && password.equals(rs.getString(2))) {
-						response.sendRedirect("mylove");
+						response.sendRedirect("admin.html");
 					}
 				}
 				else {

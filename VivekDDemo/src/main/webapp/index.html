@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveLetter — Write From the Heart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top left, #4a122e, #1e0714 55%, #0e030a 100%);
+            color: #fff0f5;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient rose glow */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 77, 121, 0.22);
+            top: -120px;
+            left: -80px;
+        }
+
+        body::after {
+            width: 440px;
+            height: 440px;
+            background: rgba(181, 23, 158, 0.18);
+            bottom: -140px;
+            right: -100px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.4rem;
+            color: #ffb3c6;
+            text-decoration: none;
+            text-shadow: 0 0 16px rgba(255, 117, 143, 0.45);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .nav-link {
+            color: #ffd6e0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+        }
+
+        .nav-btn {
+            padding: 0.55rem 1.35rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            background: rgba(255, 192, 203, 0.08);
+            color: #fff0f5;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 77, 121, 0.25);
+            border-color: #ff758f;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 1.5rem 3rem;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            background: rgba(255, 192, 203, 0.08);
+            border: 1px solid rgba(255, 182, 193, 0.25);
+            color: #ffb3c6;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.4rem, 8vw, 5.2rem);
+            font-weight: 400;
+            color: #ffb3c6;
+            text-shadow: 0 0 28px rgba(255, 117, 143, 0.5);
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+            color: #ffd6e0;
+            opacity: 0.9;
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.6rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff4d79, #c9184a);
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 12px 30px rgba(201, 24, 74, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 36px rgba(255, 77, 121, 0.65);
+        }
+
+        .cta-primary:active {
+            transform: scale(0.98);
+        }
+
+        .cta-secondary {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 182, 193, 0.28);
+            background: rgba(255, 192, 203, 0.06);
+            backdrop-filter: blur(12px);
+            color: #ffd6e0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255, 192, 203, 0.14);
+            border-color: #ff758f;
+            color: #fff;
+        }
+
+        /* Features Section */
+        .features {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1020px;
+            margin: 1rem auto 4rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 192, 203, 0.07);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            border-radius: 22px;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 117, 143, 0.45);
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            color: #ff758f;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #ffb3c6;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.86rem;
+            color: #ffd6e0;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: #ffccd5;
+            opacity: 0.65;
+            border-top: 1px solid rgba(255, 182, 193, 0.12);
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 1.2rem 1.25rem;
+            }
+            .brand {
+                font-size: 2rem;
+            }
+            .nav-actions {
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">LoveLetter</a>
+        <div class="nav-actions">
+            <a href="login.html" class="nav-link">Sign In</a>
+            <a href="signup.html" class="nav-btn">Create Account</a>
+        </div>
+    </nav>
+
+    <main class="hero">
+        <span class="eyebrow">&#10084; Timeless Romance</span>
+        <h1>Put Your Heart Into Words</h1>
+        <p>"Some feelings are too deep for a text message. Craft a digital love letter meant to be kept, cherished, and reread forever."</p>
+
+        <div class="cta-group">
+            <a href="write.html" class="cta-primary">Write Now &#10084;</a>
+            <a href="login.html" class="cta-secondary">Open Your Inbox</a>
+        </div>
+    </main>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">&#9993;</div>
+            <h3>Sealed With Love</h3>
+            <p>Every letter is delivered privately to your special someone with an intimate, distraction-free reading experience.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#10022;</div>
+            <h3>Timeless Keepsakes</h3>
+            <p>Preserve your favorite memories, confessions, and anniversary notes in a romantic vault built to last.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#9825;</div>
+            <h3>Simple &amp; Personal</h3>
+            <p>No clutter, no noise—just your words, wrapped in a warm rose-lit atmosphere.</p>
+        </div>
+    </section>
+
+    <footer>
+        Made with &#10084; for words that matter.
+    </footer>
+</body>
+</html>

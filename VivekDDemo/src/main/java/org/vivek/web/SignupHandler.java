@@ -29,6 +29,7 @@ public class SignupHandler extends HttpServlet {
 		String username = request.getParameter("username");
 		String password = request.getParameter("password");
 		
+		
 		PrintWriter out = response.getWriter();
 		
 		
@@ -46,7 +47,7 @@ public class SignupHandler extends HttpServlet {
 				
 				connection = ConnectionDB.connectDB();
 				
-				ps = connection.prepareStatement("insert into lovers values (?,?)");
+				ps = connection.prepareStatement("insert  into lovers values (?,?)");
 				
 				ps.setString(1, username);
 				ps.setString(2, password);
@@ -82,8 +83,6 @@ public class SignupHandler extends HttpServlet {
 				
 			}
 			
-		
-		
 	}
 
 }
