@@ -1,53 +1,56 @@
 package org.hamza.web.auth;
 
+import java.io.IOException;
+
+import org.hamza.web.dao.user.IUser;
+import org.hamza.web.dao.user.IUserImpl;
+
 import jakarta.servlet.ServletConfig;
-import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import java.io.IOException;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-
-import org.hamza.web.dao.user.IUser;
-import org.hamza.web.dao.user.IUserImpl;
-
-
 @WebServlet("/signup")
 public class Signup extends HttpServlet {
-	
-	private static final long serialVersionUID = 1L;
-	
-	IUser user;
-	
-	@Override
-	public void init(ServletConfig config) throws ServletException {
-		super.init(config);
-		user = new IUserImpl(config);
-	}
-	
-	@Override
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String userName = request.getParameter("userName");
-		String email = request.getParameter("email");
-		String password = request.getParameter("password");
-		
-		
-		if(userName == null || password == null || email == null) {
-			request.setAttribute("error", "Please Enetr the Credentials");
-			throw new ServletException ("Please enter the credentials");
-		}
-		
-		if(user.createUser(userName, email, password, "USER")) {
-			response.sendRedirect("login.jsp");
-			return;
-		}
-		request.setAttribute("error", "Failed to create an USER");
-		response.sendRedirect("signup.jsp");
-	}
-		
+    private static final long serialVersionUID = 1L;
+
+    IUser user;
+
+    @Override
+    public void init(ServletConfig config) throws ServletException {
+        super.init(config);
+        user = new IUserImpl(config);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String userName = request.getParameter("userName");
+        String email = request.getParameter("email");
+        String password = request.getParameter("password");
+        
+        if (userName == null || userName.isBlank()
+                || email == null || email.isBlank()
+                || password == null || password.isBlank()) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            request.setAttribute("error", "Please fill in all fields.");
+            request.getRequestDispatcher("signup.jsp").forward(request, response);
+            return;
+        }
+        
+        try {
+        	user.createUser(userName, email, password, "USER");
+        	response.setStatus(HttpServletResponse.SC_CREATED);
+            request.setAttribute("success", "Account created successfully. Please log in.");
+            request.getRequestDispatcher("login.jsp").forward(request, response);
+        }catch(Exception e) {
+            response.setStatus(HttpServletResponse.SC_CONFLICT);
+            request.setAttribute("error", "Username or email may already exist. -> " + e.getMessage());
+            request.getRequestDispatcher("signup.jsp").forward(request, response);
+        }
+
+    }
 }

@@ -2,21 +2,10 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%
 	Object errorObj = request.getAttribute("error");
-	String errorMessage = (errorObj != null) ? errorObj.toString() : null;
+	String errorMessage = (errorObj != null) ? errorObj.toString() : request.getParameter("error");
 	
-	Object userObj = session.getAttribute("user");
-	User currentUser = null;
-	String userName = null;
-	
-	if (userObj != null) {
-	    currentUser = (User) userObj;
-	    userName = currentUser.getUserName();
-	}
-	
-	if(userName != null){
-		response.sendRedirect("home.jsp");
-		return;
-	}
+	Object successObj = request.getAttribute("success");
+	String successMessage = (successObj != null) ? successObj.toString() : request.getParameter("success");
 %>
 <!DOCTYPE html>
 <html lang="en">
@@ -75,6 +64,15 @@
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
           </svg>
           <span><%= errorMessage %></span>
+        </div>
+      <% } %>
+
+      <% if (successMessage != null && !successMessage.trim().isEmpty()) { %>
+        <div class="alert-success" role="status">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span><%= successMessage %></span>
         </div>
       <% } %>
 

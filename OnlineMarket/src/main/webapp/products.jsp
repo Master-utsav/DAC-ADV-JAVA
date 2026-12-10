@@ -16,7 +16,12 @@
 <%@ page import="org.hamza.web.dao.cart.ICartImpl" %>
 <%@ page import="org.hamza.web.dao.cartitems.ICartItemsImpl" %>
 <%
-    // 1. Session user
+	Object errorObj = request.getAttribute("error");
+	String errorMessage = (errorObj != null) ? errorObj.toString() : null;
+	
+	Object successObj = request.getAttribute("success");
+	String successMessage = (successObj != null) ? successObj.toString() : null;
+	
     Object userObj = session.getAttribute("user");
     User currentUser = null;
     String userName = null;
@@ -28,8 +33,8 @@
         userRole = currentUser.getRole();
     }
 
-    boolean isAuthenticated = (currentUser != null);
-    boolean isAdmin = (userRole != null && userRole.equalsIgnoreCase("ADMIN"));
+    boolean isAuthenticated = Boolean.TRUE.equals(session.getAttribute("isAuthenticated"));
+    boolean isAdmin = Boolean.TRUE.equals(session.getAttribute("isAdmin"));
     
     if(!isAuthenticated){
     	 response.sendRedirect(request.getContextPath() + "/login.jsp");

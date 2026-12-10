@@ -4,7 +4,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Optional;
 
 import org.hamza.web.beans.User;
 
@@ -47,9 +46,10 @@ public class IUserImpl implements IUser {
 	}
 
 	@Override
-	public Optional<User> validateUser(String userNameOrEmail, String password) {
+	public User validateUser(String userNameOrEmail, String password) {
 		
 		ResultSet rs = null;
+		User user = null;
 		String ps1 = "SELECT * FROM user WHERE (userName=? or email=?) and password=?";
 		try(PreparedStatement ps = connection.prepareStatement(ps1)){
 			ps.setString(1, userNameOrEmail);
@@ -58,10 +58,9 @@ public class IUserImpl implements IUser {
 		    
 			rs = ps.executeQuery();
 			if(rs.next()) {
-				 User user = new User(rs.getInt("userId") , rs.getString("userName") , rs.getString("email"), rs.getString("role"));
-				 return Optional.of(user);
-			}
-			return null;
+				 user = new User(rs.getInt("userId") , rs.getString("userName") , rs.getString("email"), rs.getString("role"));
+			}	
+			return user;
 		
 		} catch (SQLException e) {
 			throw new RuntimeException("Failed to Login USER : " + e.getMessage());

@@ -9,7 +9,7 @@ import org.hamza.web.beans.User;
 public interface IUser extends Serializable {
      
 	public boolean createUser(String userName, String email, String password, String role);
-	public Optional<User> validateUser(String userNameOrEmail , String password);
+	public User validateUser(String userNameOrEmail , String password);
 	public default boolean updateUser(String userName, String email, String password, String role) {
 		
 		boolean status = false;
