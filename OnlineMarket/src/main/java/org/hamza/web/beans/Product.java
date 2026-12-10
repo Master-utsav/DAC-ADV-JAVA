@@ -1,6 +1,7 @@
 package org.hamza.web.beans;
 
 import java.io.Serializable;
+import java.sql.Timestamp;
 
 public class Product implements Serializable {
 
@@ -13,11 +14,13 @@ public class Product implements Serializable {
 	 String    imageUrl;
 	 int       categoryId;
 	 int       createdBy;
+	 transient Timestamp createdAt;
 	 
 	
-	 public Product(int productId, String productName, String description, double price, int stock, String imageUrl, int categoryId,
-			int createdBy) {
-		 this.productId  = productId;
+	 public Product(int productId, String productName, String description, 
+					double price, int stock, String imageUrl, int categoryId,
+					int createdBy) {
+		this.productId  = productId;
 		this.productName = productName;
 		this.description = description;
 		this.price = price;
@@ -77,11 +80,5 @@ public class Product implements Serializable {
 	 public void setCreatedBy(int createdBy) {
 		 this.createdBy = createdBy;
 	 }
-	 public static long getSerialversionuid() {
-		 return serialVersionUID;
-	 }
-	 
-	 
 
-   
 }

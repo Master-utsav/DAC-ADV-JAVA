@@ -1,6 +1,7 @@
 package org.hamza.web.beans;
 
 import java.io.Serializable;
+import java.sql.Timestamp;
 
 public class Category implements Serializable {
 	
@@ -9,7 +10,8 @@ public class Category implements Serializable {
 	int       categoryId;
     String    categoryName;
     String    categoryImageUrl;     
-    int       createdBy;
+    int       createdBy;	
+    transient Timestamp createdAt;
     
     
     public Category(int categoryId, String categoryName, String categoryImageUrl, int createdBy) {
