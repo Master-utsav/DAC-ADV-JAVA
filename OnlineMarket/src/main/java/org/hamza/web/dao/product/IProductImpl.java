@@ -1,4 +1,4 @@
-package org.hamza.web.doa;
+package org.hamza.web.dao.product;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

@@ -9,10 +9,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 import org.hamza.web.beans.User;
-import org.hamza.web.doa.ICategory;
-import org.hamza.web.doa.ICategoryImpl;
-import org.hamza.web.doa.IProduct;
-import org.hamza.web.doa.IProductImpl;
+import org.hamza.web.dao.category.ICategory;
+import org.hamza.web.dao.category.ICategoryImpl;
+import org.hamza.web.dao.product.IProduct;
+import org.hamza.web.dao.product.IProductImpl;
 
 
 @WebServlet("/admin/category")

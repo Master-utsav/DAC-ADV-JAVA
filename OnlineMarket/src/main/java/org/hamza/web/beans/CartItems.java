@@ -12,6 +12,13 @@ public class CartItems implements Serializable {
 	int quantity;
 	transient Timestamp createdAt;
 	
+	public CartItems(int cartItemId, int productId, int cartId, int quantity) {
+		this.cartItemId = cartItemId;
+		this.productId = productId;
+		this.cartId = cartId;
+		this.quantity = quantity;
+	}
+	
 	public CartItems(int productId, int cartId, int quantity) {
 		this.productId = productId;
 		this.cartId = cartId;

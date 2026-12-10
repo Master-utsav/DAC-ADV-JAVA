@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.util.Iterator" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.HashMap" %>
 <%@ page import="java.util.Map" %>
@@ -8,8 +10,11 @@
 <%@ page import="org.hamza.web.beans.User" %>
 <%@ page import="org.hamza.web.beans.Product" %>
 <%@ page import="org.hamza.web.beans.Category" %>
-<%@ page import="org.hamza.web.doa.ICategoryImpl" %>
-<%@ page import="org.hamza.web.doa.IProductImpl" %>
+<%@ page import="org.hamza.web.beans.CartItems" %>
+<%@ page import="org.hamza.web.dao.category.ICategoryImpl" %>
+<%@ page import="org.hamza.web.dao.product.IProductImpl" %>
+<%@ page import="org.hamza.web.dao.cart.ICartImpl" %>
+<%@ page import="org.hamza.web.dao.cartitems.ICartItemsImpl" %>
 <%
     // 1. Session user
     Object userObj = session.getAttribute("user");
@@ -23,11 +28,97 @@
         userRole = currentUser.getRole();
     }
 
-    // 2. Auth & role flags from request attributes
-    boolean isAuthenticated = (userName != null);
+    boolean isAuthenticated = (currentUser != null);
     boolean isAdmin = (userRole != null && userRole.equalsIgnoreCase("ADMIN"));
+    
+    if(!isAuthenticated){
+    	 response.sendRedirect(request.getContextPath() + "/login.jsp");
+    }
+    // 3. DAOs
+    ICategoryImpl categoryDao = new ICategoryImpl(config);
+    IProductImpl productDao = new IProductImpl(config);
 
-    // 3. Time-based greeting (server default; synced to browser clock below)
+    // 4. Retrieve or initialize session cart for authenticated non-admin users
+    List<CartItems> sessionCart = (List<CartItems>) session.getAttribute("cart");
+    Integer sessionCartId = (Integer) session.getAttribute("cartId");
+
+    if (isAuthenticated && !isAdmin) {
+        if (sessionCartId == null) {
+            ICartImpl cartDao = new ICartImpl(getServletContext());
+            sessionCartId = cartDao.getCartId(currentUser.getUserId());
+            session.setAttribute("cartId", sessionCartId);
+        }
+        if (sessionCart == null) {
+            ICartItemsImpl cartItemsDao = new ICartItemsImpl(getServletContext());
+            sessionCart = cartItemsDao.getAllCartItems(sessionCartId);
+            if (sessionCart == null) {
+                sessionCart = new ArrayList<>();
+            }
+            session.setAttribute("cart", sessionCart);
+        }
+    }
+
+    // 5. Handle Add / Remove cart POST actions directly inside products.jsp
+    if ("POST".equalsIgnoreCase(request.getMethod()) && isAuthenticated && !isAdmin) {
+        String cartAction = request.getParameter("cartAction");
+        String productIdParam = request.getParameter("productId");
+
+        if (cartAction != null && productIdParam != null) {
+            try {
+                int targetProductId = Integer.parseInt(productIdParam);
+
+                if ("add".equals(cartAction)) {
+                    Product targetProduct = productDao.getProduct(targetProductId);
+                    if (targetProduct != null && targetProduct.getStock() > 0) {
+                        CartItems existingItem = null;
+                        for (CartItems item : sessionCart) {
+                            if (item.getProductId() == targetProductId) {
+                                existingItem = item;
+                                break;
+                            }
+                        }
+
+                        if (existingItem != null) {
+                            // Increase quantity only if below available stock
+                            if (existingItem.getQuantity() < targetProduct.getStock()) {
+                                existingItem.setQuantity(existingItem.getQuantity() + 1);
+                            }
+                        } else {
+                            sessionCart.add(new CartItems(targetProductId, sessionCartId, 1));
+                        }
+                        session.setAttribute("cart", sessionCart);
+                    }
+                } else if ("remove".equals(cartAction)) {
+                    Iterator<CartItems> it = sessionCart.iterator();
+                    while (it.hasNext()) {
+                        if (it.next().getProductId() == targetProductId) {
+                            it.remove();
+                            break;
+                        }
+                    }
+                    session.setAttribute("cart", sessionCart);
+                }
+            } catch (NumberFormatException ignored) {
+                // Ignore malformed productId
+            }
+        }
+
+        // Redirect (PRG pattern) to avoid duplicate submissions on refresh
+        response.sendRedirect(request.getContextPath() + "/products.jsp");
+        return;
+    }
+
+    // Build productId -> quantity map and total cart count for UI
+    Map<Integer, Integer> cartQtyMap = new HashMap<>();
+    int totalCartItems = 0;
+    if (sessionCart != null) {
+        for (CartItems item : sessionCart) {
+            cartQtyMap.put(item.getProductId(), item.getQuantity());
+            totalCartItems += item.getQuantity();
+        }
+    }
+
+    // 6. Time-based greeting (server default; synced to browser clock below)
     int hour = LocalTime.now().getHour();
     String greetingPrefix;
     boolean isLateNight = false;
@@ -48,10 +139,7 @@
             ? greetingPrefix + " " + displayName
             : greetingPrefix + " — " + displayName;
 
-    // 4. Load categories & products via DAOs (or reuse request attributes if set by servlet)
-    ICategoryImpl categoryDao = new ICategoryImpl(config);
-    IProductImpl productDao = new IProductImpl(config);
-
+    // 7. Load categories & products
     List<Category> categories = (List<Category>) request.getAttribute("categories");
     if (categories == null) {
         categories = categoryDao.getAllCategory();
@@ -62,7 +150,6 @@
         products = productDao.getAllProducts();
     }
 
-    // Map categoryId -> categoryName for quick badge lookup on product cards
     Map<Integer, String> categoryMap = new HashMap<>();
     if (categories != null) {
         for (Category c : categories) {
@@ -83,7 +170,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-	<link rel="stylesheet" href="<%= request.getContextPath() %>/global.css" />
+  <link rel="stylesheet" href="<%= request.getContextPath() %>/global.css" />
 </head>
 <body>
 
@@ -144,6 +231,9 @@
                 <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
               </svg>
               <span>Cart</span>
+              <% if (totalCartItems > 0) { %>
+                <span class="cart-count-badge"><%= totalCartItems %></span>
+              <% } %>
             </a>
             <a href="logout" class="btn btn-secondary btn-logout">Log out</a>
           <% } %>
@@ -152,7 +242,7 @@
     </div>
   </div>
 
-  <!-- Mobile Greeting Bar (shown on smaller screens) -->
+  <!-- Mobile Greeting Bar -->
   <div class="mobile-greeting-bar">
     <div class="container container-wide">
       <div class="nav-greeting nav-greeting-mobile">
@@ -197,12 +287,14 @@
         </div>
       </section>
 
-      <!-- Products Grid: 2 cols (<640px), 3 cols (sm >=640px), 5 cols (lg >=1024px) -->
+      <!-- Products Grid -->
       <section class="products-grid" id="productsGrid" aria-label="Product list">
         <% if (products != null && !products.isEmpty()) {
             for (Product product : products) {
                 String catName = categoryMap.getOrDefault(product.getCategoryId(), "General");
                 boolean inStock = product.getStock() > 0;
+                int inCartQty = cartQtyMap.getOrDefault(product.getProductId(), 0);
+                boolean atStockLimit = inCartQty >= product.getStock();
                 String imgUrl = (product.getImageUrl() != null && !product.getImageUrl().trim().isEmpty())
                         ? product.getImageUrl()
                         : "";
@@ -236,12 +328,33 @@
 
             <div class="product-footer">
               <% if (isAuthenticated && !isAdmin) { %>
-                <form action="add-to-cart" method="post" class="card-action-form">
-                  <input type="hidden" name="productId" value="<%= product.getProductId() %>" />
-                  <button type="submit" class="btn btn-primary btn-card" <%= inStock ? "" : "disabled" %>>
-                    <span><%= inStock ? "Add to Cart" : "Unavailable" %></span>
-                  </button>
-                </form>
+                <% if (inCartQty == 0) { %>
+                  <form action="<%= request.getContextPath() %>/products.jsp" method="post" class="card-action-form">
+                    <input type="hidden" name="cartAction" value="add" />
+                    <input type="hidden" name="productId" value="<%= product.getProductId() %>" />
+                    <button type="submit" class="btn btn-primary btn-card" <%= inStock ? "" : "disabled" %>>
+                      <span><%= inStock ? "Add to Cart" : "Unavailable" %></span>
+                    </button>
+                  </form>
+                <% } else { %>
+                  <div class="cart-card-actions">
+                    <form action="<%= request.getContextPath() %>/products.jsp" method="post" class="card-action-grow">
+                      <input type="hidden" name="cartAction" value="add" />
+                      <input type="hidden" name="productId" value="<%= product.getProductId() %>" />
+                      <button type="submit" class="btn btn-primary btn-card" <%= atStockLimit ? "disabled" : "" %>>
+                        <span><%= atStockLimit ? ("Max (" + inCartQty + ")") : ("+ Add (" + inCartQty + ")") %></span>
+                      </button>
+                    </form>
+
+                    <form action="<%= request.getContextPath() %>/products.jsp" method="post">
+                      <input type="hidden" name="cartAction" value="remove" />
+                      <input type="hidden" name="productId" value="<%= product.getProductId() %>" />
+                      <button type="submit" class="btn btn-secondary btn-logout btn-card-remove" title="Remove from cart">
+                        <span>Remove</span>
+                      </button>
+                    </form>
+                  </div>
+                <% } %>
               <% } else if (!isAuthenticated) { %>
                 <a href="login.jsp" class="btn btn-secondary btn-card">Log in to Buy</a>
               <% } else { %>
@@ -253,7 +366,7 @@
            } %>
       </section>
 
-      <!-- Empty State (shown if no products exist or filter yields 0 results) -->
+      <!-- Empty State -->
       <div id="emptyState" class="empty-state" style="<%= (products == null || products.isEmpty()) ? "" : "display: none;" %>">
         <div class="empty-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -275,7 +388,7 @@
       <span>&copy; 2026 hamzaMarket. All rights reserved.</span>
       <div class="footer-links">
         <a href="home.jsp">Home</a>
-        <a href="products">Products</a>
+        <a href="products.jsp">Products</a>
         <% if (!isAuthenticated) { %>
           <a href="login.jsp">Log in</a>
           <a href="signup.jsp">Sign up</a>
@@ -292,7 +405,7 @@
 
   <script>
     (function () {
-      // 1. Sync time-based greeting to user's local browser clock
+      // 1. Sync time-based greeting to local browser clock
       function updateGreeting() {
         var now = new Date();
         var hr = now.getHours();

@@ -13,8 +13,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
-import org.hamza.web.doa.IUser;
-import org.hamza.web.doa.IUserImpl;
+import org.hamza.web.dao.user.IUser;
+import org.hamza.web.dao.user.IUserImpl;
 
 
 @WebServlet("/signup")

@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
 <%@ page import="org.hamza.web.beans.Category" %>
-<%@ page import="org.hamza.web.doa.ICategoryImpl" %>
+<%@ page import="org.hamza.web.dao.category.ICategoryImpl" %>
 <%
     Object errorObj = request.getAttribute("error");
     String errorMessage = (errorObj != null) ? errorObj.toString() : null;

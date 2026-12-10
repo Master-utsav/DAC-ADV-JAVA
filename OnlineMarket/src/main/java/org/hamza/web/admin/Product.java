@@ -3,8 +3,8 @@ package org.hamza.web.admin;
 import java.io.IOException;
 
 import org.hamza.web.beans.User;
-import org.hamza.web.doa.IProduct;
-import org.hamza.web.doa.IProductImpl;
+import org.hamza.web.dao.product.IProduct;
+import org.hamza.web.dao.product.IProductImpl;
 
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;

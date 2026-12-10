@@ -3,8 +3,8 @@ package org.hamza.web.auth;
 import java.io.IOException;
 
 import org.hamza.web.beans.User;
-import org.hamza.web.doa.IUser;
-import org.hamza.web.doa.IUserImpl;
+import org.hamza.web.dao.user.IUser;
+import org.hamza.web.dao.user.IUserImpl;
 
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
