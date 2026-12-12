@@ -1,0 +1,112 @@
+package org.utsav.web.entity;
+
+import java.io.Serializable;
+import java.sql.Timestamp;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "product")
+public class Product implements Serializable {
+
+	private static final long serialVersionUID = 8169643555128215626L;
+	
+	 @Id
+	 @GeneratedValue(generator = "increment")
+	 @Column(name = "productid")
+	 int       productId;
+	 
+	 @Column(name = "productname")
+	 String    productName;
+	 
+	 @Column(name = "description")
+	 String    description;
+	 
+	 @Column(name = "price")
+	 double    price;
+	 
+	 @Column(name = "stock")
+	 int   	   stock;
+	 
+	 @Column(name = "imageurl")
+	 String    imageUrl;
+	 
+	 @Column(name = "categoryid")
+	 int       categoryId;
+	 
+	 @Column(name = "createdby")
+	 int       createdBy;
+	 
+	 @Column(name = "createdat")
+	 transient Timestamp createdAt;
+	 
+	
+	 public Product(int productId, String productName, String description, 
+					double price, int stock, String imageUrl, int categoryId,
+					int createdBy) {
+		this.productId  = productId;
+		this.productName = productName;
+		this.description = description;
+		this.price = price;
+		this.stock = stock;
+		this.imageUrl = imageUrl;
+		this.categoryId = categoryId;
+		this.createdBy = createdBy;
+	}
+	 
+	 
+	 
+	 public int getProductId() {
+		 return productId;
+	 }
+	 public void setProductId(int productId) {
+		 this.productId = productId;
+	 }
+	 public String getProductName() {
+		 return productName;
+	 }
+	 public void setProductName(String productName) {
+		 this.productName = productName;
+	 }
+	 public String getDescription() {
+		 return description;
+	 }
+	 public void setDescription(String description) {
+		 this.description = description;
+	 }
+	 public double getPrice() {
+		 return price;
+	 }
+	 public void setPrice(Double price) {
+		 this.price = price;
+	 }
+	 public int getStock() {
+		 return stock;
+	 }
+	 public void setStock(int stock) {
+		 this.stock = stock;
+	 }
+	 public String getImageUrl() {
+		 return imageUrl;
+	 }
+	 public void setImageUrl(String imageUrl) {
+		 this.imageUrl = imageUrl;
+	 }
+	 public int getCategoryId() {
+		 return categoryId;
+	 }
+	 public void setCategoryId(int categoryId) {
+		 this.categoryId = categoryId;
+	 }
+	 public int getCreatedBy() {
+		 return createdBy;
+	 }
+	 public void setCreatedBy(int createdBy) {
+		 this.createdBy = createdBy;
+	 }
+
+}
