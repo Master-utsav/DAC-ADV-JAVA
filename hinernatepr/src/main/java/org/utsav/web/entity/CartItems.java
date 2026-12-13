@@ -12,15 +12,15 @@ import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "cartitems")
+@Table(name = "cart_items")
 @NamedQueries({
     @NamedQuery(
         name = "CartItems.findAllById", 
-        query = "SELECT OBJECT(objCartItems) objCartItems FROM Cartitems objCartItems WHERE objCartItems.cartId = ?1"
+        query = "SELECT objCartItems FROM CartItems objCartItems WHERE objCartItems.cartId = ?1"
     ),
     @NamedQuery(
         name = "CartItems.removeById", 
-        query = "DELETE OBJECT(objCartItems) objCategory FROM Cartitems objCartItems WHERE objCategory.cartId = ?1"
+        query = "DELETE FROM CartItems objCartItems WHERE objCartItems.cartId = ?1"
     )
 })
 public class CartItems implements Serializable {
@@ -55,6 +55,10 @@ public class CartItems implements Serializable {
 		this.productId = productId;
 		this.cartId = cartId;
 		this.quantity = quantity;
+	}
+	
+	public CartItems() {
+		
 	}
 
 	public int getCartItemId() {

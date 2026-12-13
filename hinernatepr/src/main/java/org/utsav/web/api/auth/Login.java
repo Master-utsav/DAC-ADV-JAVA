@@ -55,11 +55,13 @@ public class Login extends HttpServlet {
 		    response.setStatus(HttpServletResponse.SC_OK);
 		    request.setAttribute("success", "Welcome back, " + userData.getUserName() + "!");
 		    request.getRequestDispatcher("products.jsp").forward(request, response);
+		    return;
 	    }
 	    catch(Exception e) {
 	    	response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             request.setAttribute("error", "Failed to login. Internal server Error -> " + e.getMessage());
             request.getRequestDispatcher("login.jsp").forward(request, response);
+            return;
 	    }
 	}
 

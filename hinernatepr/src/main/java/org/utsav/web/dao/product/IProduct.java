@@ -8,7 +8,7 @@ import org.utsav.web.entity.Product;
 
 public interface IProduct extends Serializable {
 
-	public boolean createProduct(String productName, String description, double price, int stock, String imageUrl, int categoryId, int createdBy);
+	public boolean createProduct(String productName, String description, Double price, int stock, String imageUrl, int categoryId, int createdBy);
 	public List<Product> getAllProducts();
 	public Product getProduct(int productId);
 }

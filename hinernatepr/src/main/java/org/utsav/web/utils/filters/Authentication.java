@@ -17,7 +17,7 @@ import jakarta.servlet.http.HttpSession;
 public class Authentication implements Filter {
 
     private static final String[] USER_ROUTES = {
-        "/products.jsp", "/usercart.jsp", "/checkout.jsp", "/orders.jsp", "/logout"
+        "/products.jsp", "/usercart.jsp", "/checkout.jsp", "add-card.jsp", "/orders.jsp", "/logout"
     };
     private static final String[] ADMIN_ROUTES = {
         "/admin/*", "/add-category.jsp", "/add-product.jsp"

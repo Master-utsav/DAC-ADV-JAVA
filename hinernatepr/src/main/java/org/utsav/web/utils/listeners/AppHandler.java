@@ -7,6 +7,10 @@ import java.util.Properties;
 
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
+import org.utsav.web.entity.Cart;
+import org.utsav.web.entity.CartItems;
+import org.utsav.web.entity.Category;
+import org.utsav.web.entity.Product;
 import org.utsav.web.entity.User;
 
 import jakarta.servlet.ServletContext;
@@ -42,6 +46,10 @@ public class AppHandler implements ServletContextListener {
 	    
 	    Configuration configuration = new Configuration();
 	    configuration.addAnnotatedClass(User.class);
+	    configuration.addAnnotatedClass(Product.class);
+	    configuration.addAnnotatedClass(Category.class);
+	    configuration.addAnnotatedClass(CartItems.class);
+	    configuration.addAnnotatedClass(Cart.class);
 	    configuration.setProperties(props);
 	    
 	    factory = configuration.buildSessionFactory();

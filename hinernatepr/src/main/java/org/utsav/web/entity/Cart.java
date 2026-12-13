@@ -16,7 +16,7 @@ import jakarta.persistence.Table;
 @NamedQueries({
     @NamedQuery(
         name = "Cart.findById", 
-        query = "SELECT OBJECT(objCart) objCart FROM Cart objCart WHERE objCart.userId = ?1"
+        query = "SELECT objCart FROM Cart objCart WHERE objCart.userId = ?1"
     )
 })
 public class Cart implements Serializable {
@@ -36,6 +36,9 @@ public class Cart implements Serializable {
 	
 	public Cart(int userId) {
 		this.userId = userId;
+	}
+	public Cart() {
+		
 	}
 
 	public int getCartId() {

@@ -46,20 +46,20 @@
     	 response.sendRedirect(request.getContextPath() + "/login.jsp");
     }
     
-    ICategoryImpl categoryDao = new ICategoryImpl(config);
-    IProductImpl productDao = new IProductImpl(config);
+    ICategoryImpl categoryDao = new ICategoryImpl(getServletConfig());
+    IProductImpl productDao = new IProductImpl(getServletConfig());
 
     List<CartItems> sessionCart = (List<CartItems>) session.getAttribute("cart");
     Integer sessionCartId = (Integer) session.getAttribute("cartId");
 
     if (isAuthenticated && !isAdmin) {
         if (sessionCartId == null) {
-            ICartImpl cartDao = new ICartImpl(config);
+            ICartImpl cartDao = new ICartImpl(getServletConfig());
             sessionCartId = cartDao.getCartId(currentUser.getUserId());
             session.setAttribute("cartId", sessionCartId);
         }
         if (sessionCart == null) {
-            ICartItemsImpl cartItemsDao = new ICartItemsImpl(config);
+            ICartItemsImpl cartItemsDao = new ICartItemsImpl(getServletConfig());
             sessionCart = cartItemsDao.getAllCartItems(sessionCartId);
             if (sessionCart == null) {
                 sessionCart = new ArrayList<>();

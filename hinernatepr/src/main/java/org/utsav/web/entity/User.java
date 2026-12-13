@@ -17,15 +17,15 @@ import jakarta.persistence.Table;
 @NamedQueries({
     @NamedQuery(
         name = "User.findByUsernameAndPassword", 
-        query = "SELECT OBJECT(objUser) FROM User objUser WHERE (objUser.userName = ?1 OR objUser.email = ?2) AND objUser.password = ?3"
+        query = "SELECT objUser FROM User objUser WHERE (objUser.userName = ?1 OR objUser.email = ?2) AND objUser.password = ?3"
     ),
     @NamedQuery(
         name = "User.findAll", 
-        query = "SELECT OBJECT(objUser) objUser FROM User objUser"
+        query = "SELECT objUser FROM User objUser"
     ),
     @NamedQuery(
         name = "User.findById", 
-        query = "SELECT OBJECT(objUser) objUser FROM User objUser WHERE objUser.userId = ?1"
+        query = "SELECT objUser FROM User objUser WHERE objUser.userId = ?1"
     )
 })
 
@@ -56,6 +56,7 @@ public class User implements Serializable {
 	public User() {
 		
 	}
+	
 	public User(int userId, String userName, String email, String role) {
 		this.userId = userId;
 		this.userName = userName;

@@ -1,6 +1,7 @@
 package org.utsav.web.entity;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 
 import jakarta.persistence.Column;
@@ -16,11 +17,11 @@ import jakarta.persistence.Table;
 @NamedQueries({
     @NamedQuery(
         name = "Product.findAll", 
-        query = "SELECT OBJECT(objProduct) objProduct FROM Product objProduct"
+        query = "SELECT objProduct FROM Product objProduct"
     ),
     @NamedQuery(
         name = "Product.findById", 
-        query = "SELECT OBJECT(objProduct) objProduct FROM Product objProduct WHERE objProduct.productId = ?1"
+        query = "SELECT objProduct FROM Product objProduct WHERE objProduct.productId = ?1"
     )
 })
 public class Product implements Serializable {
@@ -38,8 +39,8 @@ public class Product implements Serializable {
 	 @Column(name = "description")
 	 String description;
 	 
-	 @Column(name = "price")
-	 double price;
+	 @Column(name = "price", precision = 10, scale = 2)
+	 BigDecimal price;
 	 
 	 @Column(name = "stock")
 	 int stock;
@@ -63,7 +64,7 @@ public class Product implements Serializable {
 		this.productId  = productId;
 		this.productName = productName;
 		this.description = description;
-		this.price = price;
+		this.price = BigDecimal.valueOf(price);
 		this.stock = stock;
 		this.imageUrl = imageUrl;
 		this.categoryId = categoryId;
@@ -95,10 +96,10 @@ public class Product implements Serializable {
 		 this.description = description;
 	 }
 	 public double getPrice() {
-		 return price;
+		 return price.doubleValue();
 	 }
-	 public void setPrice(Double price) {
-		 this.price = price;
+	 public void setPrice(double price) {
+		 this.price = BigDecimal.valueOf(price);
 	 }
 	 public int getStock() {
 		 return stock;

@@ -46,10 +46,12 @@ public class Signup extends HttpServlet {
         	response.setStatus(HttpServletResponse.SC_CREATED);
             request.setAttribute("success", "Account created successfully. Please log in.");
             request.getRequestDispatcher("login.jsp").forward(request, response);
+            return;
         }catch(Exception e) {
             response.setStatus(HttpServletResponse.SC_CONFLICT);
             request.setAttribute("error", "Username or email may already exist. -> " + e.getMessage());
             request.getRequestDispatcher("signup.jsp").forward(request, response);
+            return;
         }
 
     }

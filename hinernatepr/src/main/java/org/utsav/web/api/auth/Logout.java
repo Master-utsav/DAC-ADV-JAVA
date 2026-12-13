@@ -19,6 +19,7 @@ public class Logout extends HttpServlet {
 			session.invalidate();
 		}
 		response.sendRedirect("login.jsp", 200);
+		return;
 	}
 
 }

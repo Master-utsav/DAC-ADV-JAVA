@@ -19,7 +19,7 @@ public class IProductImpl implements IProduct {
 	}
 	
 	@Override
-	public boolean createProduct(String productName, String description, double price, int stock, String imageUrl,
+	public boolean createProduct(String productName, String description, Double price, int stock, String imageUrl,
 			int categoryId, int createdBy) {
 		
 		Product newProduct = new Product();

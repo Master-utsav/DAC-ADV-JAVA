@@ -16,11 +16,11 @@ import jakarta.persistence.Table;
 @NamedQueries({
     @NamedQuery(
         name = "Category.findAll", 
-        query = "SELECT OBJECT(objCategory) objCategory FROM Category objCategory"
+        query = "SELECT objCategory FROM Category objCategory"
     ),
     @NamedQuery(
         name = "Category.findById", 
-        query = "SELECT OBJECT(objCategory) objCategory FROM Category objCategory WHERE objCategory.categoryId = ?1"
+        query = "SELECT objCategory FROM Category objCategory WHERE objCategory.categoryId = ?1"
     )
 })
 public class Category implements Serializable {
