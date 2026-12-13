@@ -18,7 +18,7 @@ import jakarta.servlet.annotation.WebListener;
 @WebListener
 public class AppHandler implements ServletContextListener {
     
-	 SessionFactory session;
+	 SessionFactory factory;
 	
 	@Override
 	public void contextInitialized(ServletContextEvent sce) {
@@ -44,8 +44,8 @@ public class AppHandler implements ServletContextListener {
 	    configuration.addAnnotatedClass(User.class);
 	    configuration.setProperties(props);
 	    
-	    session = configuration.buildSessionFactory();
-	    application.setAttribute("hibernateFactory", session);
+	    factory = configuration.buildSessionFactory();
+	    application.setAttribute("hibernateFactory", factory);
 	    
 	    
 	
@@ -54,8 +54,8 @@ public class AppHandler implements ServletContextListener {
 
 	@Override
 	public void contextDestroyed(ServletContextEvent sce) {
-		if(session != null) {
-			session.close();
+		if(factory != null) {
+			factory.close();
 		}
 	}
 	

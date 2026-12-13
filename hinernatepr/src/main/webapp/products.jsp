@@ -1,3 +1,4 @@
+
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Iterator" %>
@@ -7,14 +8,18 @@
 <%@ page import="java.time.LocalTime" %>
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.util.Locale" %>
-<%@ page import="org.hamza.web.beans.User" %>
-<%@ page import="org.hamza.web.beans.Product" %>
-<%@ page import="org.hamza.web.beans.Category" %>
-<%@ page import="org.hamza.web.beans.CartItems" %>
-<%@ page import="org.hamza.web.dao.category.ICategoryImpl" %>
-<%@ page import="org.hamza.web.dao.product.IProductImpl" %>
-<%@ page import="org.hamza.web.dao.cart.ICartImpl" %>
-<%@ page import="org.hamza.web.dao.cartitems.ICartItemsImpl" %>
+
+<%@page import="org.utsav.web.dao.cartitems.ICartItemsImpl"%>
+<%@page import="org.utsav.web.dao.cart.ICartImpl"%>
+<%@page import="org.utsav.web.dao.product.IProductImpl"%>
+<%@page import="org.utsav.web.dao.category.ICategoryImpl"%>
+
+<%@page import="org.utsav.web.entity.User"%>
+<%@page import="org.utsav.web.entity.Category"%>
+<%@page import="org.utsav.web.entity.Product"%>
+<%@page import="org.utsav.web.entity.CartItems"%>
+<%@page import="org.utsav.web.entity.Category"%>
+
 <%
 	Object errorObj = request.getAttribute("error");
 	String errorMessage = (errorObj != null) ? errorObj.toString() : null;
@@ -36,25 +41,25 @@
     boolean isAuthenticated = Boolean.TRUE.equals(session.getAttribute("isAuthenticated"));
     boolean isAdmin = Boolean.TRUE.equals(session.getAttribute("isAdmin"));
     
+    
     if(!isAuthenticated){
     	 response.sendRedirect(request.getContextPath() + "/login.jsp");
     }
-    // 3. DAOs
+    
     ICategoryImpl categoryDao = new ICategoryImpl(config);
     IProductImpl productDao = new IProductImpl(config);
 
-    // 4. Retrieve or initialize session cart for authenticated non-admin users
     List<CartItems> sessionCart = (List<CartItems>) session.getAttribute("cart");
     Integer sessionCartId = (Integer) session.getAttribute("cartId");
 
     if (isAuthenticated && !isAdmin) {
         if (sessionCartId == null) {
-            ICartImpl cartDao = new ICartImpl(getServletContext());
+            ICartImpl cartDao = new ICartImpl(config);
             sessionCartId = cartDao.getCartId(currentUser.getUserId());
             session.setAttribute("cartId", sessionCartId);
         }
         if (sessionCart == null) {
-            ICartItemsImpl cartItemsDao = new ICartItemsImpl(getServletContext());
+            ICartItemsImpl cartItemsDao = new ICartItemsImpl(config);
             sessionCart = cartItemsDao.getAllCartItems(sessionCartId);
             if (sessionCart == null) {
                 sessionCart = new ArrayList<>();
@@ -63,7 +68,6 @@
         }
     }
 
-    // 5. Handle Add / Remove cart POST actions directly inside products.jsp
     if ("POST".equalsIgnoreCase(request.getMethod()) && isAuthenticated && !isAdmin) {
         String cartAction = request.getParameter("cartAction");
         String productIdParam = request.getParameter("productId");
@@ -84,7 +88,6 @@
                         }
 
                         if (existingItem != null) {
-                            // Increase quantity only if below available stock
                             if (existingItem.getQuantity() < targetProduct.getStock()) {
                                 existingItem.setQuantity(existingItem.getQuantity() + 1);
                             }
@@ -103,17 +106,13 @@
                     }
                     session.setAttribute("cart", sessionCart);
                 }
-            } catch (NumberFormatException ignored) {
-                // Ignore malformed productId
-            }
+            } catch (NumberFormatException ignored) {}
         }
 
-        // Redirect (PRG pattern) to avoid duplicate submissions on refresh
         response.sendRedirect(request.getContextPath() + "/products.jsp");
         return;
     }
 
-    // Build productId -> quantity map and total cart count for UI
     Map<Integer, Integer> cartQtyMap = new HashMap<>();
     int totalCartItems = 0;
     if (sessionCart != null) {
@@ -123,7 +122,6 @@
         }
     }
 
-    // 6. Time-based greeting (server default; synced to browser clock below)
     int hour = LocalTime.now().getHour();
     String greetingPrefix;
     boolean isLateNight = false;
@@ -144,7 +142,7 @@
             ? greetingPrefix + " " + displayName
             : greetingPrefix + " — " + displayName;
 
-    // 7. Load categories & products
+    
     List<Category> categories = (List<Category>) request.getAttribute("categories");
     if (categories == null) {
         categories = categoryDao.getAllCategory();
@@ -171,7 +169,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title><%= (userName != null) ? "Hello - " + userName + " | hamzaMarket" : "Products — hamzaMarket" %></title>
+  <title><%= (userName != null) ? "Hello - " + userName + " | hamzaMarket" : "Products - hamzaMarket" %></title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />

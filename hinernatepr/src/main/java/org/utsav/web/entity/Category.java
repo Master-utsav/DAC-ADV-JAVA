@@ -7,10 +7,22 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "category")
+@NamedQueries({
+    @NamedQuery(
+        name = "Category.findAll", 
+        query = "SELECT OBJECT(objCategory) objCategory FROM Category objCategory"
+    ),
+    @NamedQuery(
+        name = "Category.findById", 
+        query = "SELECT OBJECT(objCategory) objCategory FROM Category objCategory WHERE objCategory.categoryId = ?1"
+    )
+})
 public class Category implements Serializable {
 	
 	private static final long serialVersionUID = 3107382699356805078L;
@@ -18,19 +30,19 @@ public class Category implements Serializable {
 	@Id
 	@GeneratedValue(generator = "increment")
 	@Column(name = "categoryid")
-	int       categoryId;
+	int categoryId;
 	
 	@Column(name = "categoryname")
-    String    categoryName;
+    String categoryName;
 	
 	@Column(name = "categoryimageurl")
-    String    categoryImageUrl;  
+    String categoryImageUrl;  
 	
 	@Column(name = "createdby")
-    int       createdBy;	
+    int createdBy;	
 	
 	@Column(name = "createdat")
-    transient Timestamp createdAt;
+    Timestamp createdAt;
     
     
     public Category(int categoryId, String categoryName, String categoryImageUrl, int createdBy) {
@@ -38,6 +50,10 @@ public class Category implements Serializable {
     	this.categoryName = categoryName;
     	this.categoryImageUrl = categoryImageUrl;
     	this.createdBy = createdBy;
+    }
+    
+    public Category() {
+    	
     }
     
 	public int getCategoryId() {

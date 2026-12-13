@@ -7,10 +7,18 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "cart")
+@NamedQueries({
+    @NamedQuery(
+        name = "Cart.findById", 
+        query = "SELECT OBJECT(objCart) objCart FROM Cart objCart WHERE objCart.userId = ?1"
+    )
+})
 public class Cart implements Serializable {
 
 	private static final long serialVersionUID = -5909658722567366578L;
@@ -24,7 +32,7 @@ public class Cart implements Serializable {
 	int userId;
 	
 	@Column(name = "createdat")
-	transient Timestamp createdAt;
+	Timestamp createdAt;
 	
 	public Cart(int userId) {
 		this.userId = userId;

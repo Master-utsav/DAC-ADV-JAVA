@@ -16,15 +16,15 @@ import jakarta.persistence.Table;
 @Table(name = "user")
 @NamedQueries({
     @NamedQuery(
-        name = "findByUsernameAndPassword", 
+        name = "User.findByUsernameAndPassword", 
         query = "SELECT OBJECT(objUser) FROM User objUser WHERE (objUser.userName = ?1 OR objUser.email = ?2) AND objUser.password = ?3"
     ),
     @NamedQuery(
-        name = "findAll", 
+        name = "User.findAll", 
         query = "SELECT OBJECT(objUser) objUser FROM User objUser"
     ),
     @NamedQuery(
-        name = "findById", 
+        name = "User.findById", 
         query = "SELECT OBJECT(objUser) objUser FROM User objUser WHERE objUser.userId = ?1"
     )
 })
@@ -36,19 +36,19 @@ public class User implements Serializable {
 	@Id
 	@GeneratedValue(generator = "increment")
 	@Column(name = "userid")
-	int                 userId;
+	int userId;
 	
 	@Column(name = "username")
-	String              userName;
+	String userName;
 	
 	@Column(name = "email")
-	String    		    email;
+	String email;
 	
 	@Column(name = "role")
-	String              role;
+	String role;
 	
 	@Column(name = "password")
-	String    password;
+	String password;
 	
 	@Column(name = "createdat")
 	Timestamp createdAt;

@@ -7,10 +7,22 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "cartitems")
+@NamedQueries({
+    @NamedQuery(
+        name = "CartItems.findAllById", 
+        query = "SELECT OBJECT(objCartItems) objCartItems FROM Cartitems objCartItems WHERE objCartItems.cartId = ?1"
+    ),
+    @NamedQuery(
+        name = "CartItems.removeById", 
+        query = "DELETE OBJECT(objCartItems) objCategory FROM Cartitems objCartItems WHERE objCategory.cartId = ?1"
+    )
+})
 public class CartItems implements Serializable {
 
 	private static final long serialVersionUID = 1677577415165730901L;
@@ -30,7 +42,7 @@ public class CartItems implements Serializable {
 	int quantity;
 	
 	@Column(name = "createdat")
-	transient Timestamp createdAt;
+	Timestamp createdAt;
 	
 	public CartItems(int cartItemId, int productId, int cartId, int quantity) {
 		this.cartItemId = cartItemId;

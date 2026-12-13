@@ -7,10 +7,22 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "product")
+@NamedQueries({
+    @NamedQuery(
+        name = "Product.findAll", 
+        query = "SELECT OBJECT(objProduct) objProduct FROM Product objProduct"
+    ),
+    @NamedQuery(
+        name = "Product.findById", 
+        query = "SELECT OBJECT(objProduct) objProduct FROM Product objProduct WHERE objProduct.productId = ?1"
+    )
+})
 public class Product implements Serializable {
 
 	private static final long serialVersionUID = 8169643555128215626L;
@@ -18,31 +30,31 @@ public class Product implements Serializable {
 	 @Id
 	 @GeneratedValue(generator = "increment")
 	 @Column(name = "productid")
-	 int       productId;
+	 int productId;
 	 
 	 @Column(name = "productname")
-	 String    productName;
+	 String productName;
 	 
 	 @Column(name = "description")
-	 String    description;
+	 String description;
 	 
 	 @Column(name = "price")
-	 double    price;
+	 double price;
 	 
 	 @Column(name = "stock")
-	 int   	   stock;
+	 int stock;
 	 
 	 @Column(name = "imageurl")
-	 String    imageUrl;
+	 String imageUrl;
 	 
 	 @Column(name = "categoryid")
-	 int       categoryId;
+	 int categoryId;
 	 
 	 @Column(name = "createdby")
-	 int       createdBy;
+	 int createdBy;
 	 
 	 @Column(name = "createdat")
-	 transient Timestamp createdAt;
+	 Timestamp createdAt;
 	 
 	
 	 public Product(int productId, String productName, String description, 
@@ -56,6 +68,10 @@ public class Product implements Serializable {
 		this.imageUrl = imageUrl;
 		this.categoryId = categoryId;
 		this.createdBy = createdBy;
+	}
+	 
+	public Product() {
+		
 	}
 	 
 	 

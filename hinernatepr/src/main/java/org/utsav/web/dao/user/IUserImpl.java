@@ -1,7 +1,5 @@
 package org.utsav.web.dao.user;
 
-import java.sql.SQLException;
-
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -29,13 +27,15 @@ public class IUserImpl implements IUser {
 		newUser.setPassword(password);
 		newUser.setRole((role != null && !role.isBlank() && role.equalsIgnoreCase("admin")) ? "ADMIN" : "USER");
 		
+	    Integer id = null;
 		try(Session session = factory.openSession()){
 	
 			Transaction tx = session.beginTransaction();
 			session.persist(newUser);
+			id = newUser.getUserId();
 		    tx.commit();
 		    
-		    return (Integer) newUser.getUserId() != null ? true : false;
+		    return id != null ? true : false;
 		} catch (RuntimeException e) {
 			throw new RuntimeException("Failed to create an USER : " + e.getMessage());
 		}	
@@ -46,7 +46,7 @@ public class IUserImpl implements IUser {
 		
 		
 		try(Session session = factory.openSession()){
-			Query query = session.createNamedQuery("findByUsernameAndPassword", User.class);
+			Query query = session.createNamedQuery("User.findByUsernameAndPassword", User.class);
 			
 			query.setParameter(1, userNameOrEmail);
 			query.setParameter(2, userNameOrEmail);
