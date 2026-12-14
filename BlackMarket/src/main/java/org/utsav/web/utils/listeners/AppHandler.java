@@ -48,6 +48,7 @@ public class AppHandler implements ServletContextListener {
 	    }
 	    
 	    Configuration configuration = new Configuration();
+	    configuration.setProperties(props);
 	    
 	    configuration.addAnnotatedClass(User.class);
 	    configuration.addAnnotatedClass(Product.class);
@@ -58,7 +59,6 @@ public class AppHandler implements ServletContextListener {
 	    configuration.addAnnotatedClass(TransactionEntity.class);
 	    configuration.addAnnotatedClass(Card.class);
 	    
-	    configuration.setProperties(props);
 	    
 	    factory = configuration.buildSessionFactory();
 	    application.setAttribute("hibernateFactory", factory);

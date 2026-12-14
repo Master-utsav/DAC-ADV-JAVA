@@ -26,6 +26,18 @@ A Java web e-commerce application built with **Java 21**, **Jakarta Servlets & J
 
 ---
 
+## REQUIRED
+
+---
+
+hibernate.connection.driver_class=com.mysql.cj.jdbc.Driver
+hibernate.connection.url=jdbc:mysql://host.docker.internal/schema_name
+hibernate.connection.username=username
+hibernate.connection.password=password
+hibernate.hbm2ddl.auto=validate
+hibernate.dialect=org.hibernate.dialect.MySQLDialect
+---
+
 ## Project Structure
 
 ```text
