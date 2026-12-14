@@ -13,7 +13,7 @@ import jakarta.persistence.NamedQueries;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "order")
+@Table(name = "orders")
 public class Order {
 	
 	@Id
@@ -69,10 +69,6 @@ public class Order {
 
 	public void setTransactionId(int transactionId) {
 		this.transactionId = transactionId;
-	}
-
-	public void setTotalAmount(BigDecimal totalAmount) {
-		this.totalAmount = totalAmount;
 	}
 
 	public void setUserId(int userId) {

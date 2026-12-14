@@ -17,7 +17,7 @@ import jakarta.servlet.http.HttpSession;
 public class Authentication implements Filter {
 
     private static final String[] USER_ROUTES = {
-        "/products.jsp", "/usercart.jsp", "/checkout.jsp", "add-card.jsp", "/orders.jsp", "/logout", "/payment-handler", "add-card", "update-balance"
+        "/products.jsp", "/usercart.jsp", "/checkout.jsp", "/add-card.jsp", "/orders.jsp", "/logout", "/payment-handler", "/add-card", "/update-balance"
     };
     private static final String[] ADMIN_ROUTES = {
         "/admin/*", "/add-category.jsp", "/add-product.jsp"
@@ -38,7 +38,7 @@ public class Authentication implements Filter {
 
         String path = request.getRequestURI().substring(request.getContextPath().length());
 
-        if (path.endsWith(".css") || path.endsWith(".js") || path.endsWith(".png")
+        if (path.endsWith(".css") || path.endsWith(".js") || path.endsWith(".png") || path.endsWith(".webmanifest")
                 || path.endsWith(".jpg") || path.endsWith(".ico")) {
             chain.doFilter(request, response);
             return;

@@ -2,6 +2,7 @@ package org.utsav.web.api.transaction;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Random;
 
 import org.utsav.web.dao.card.ICard;
 import org.utsav.web.dao.card.ICardImpl;
@@ -47,9 +48,11 @@ public class PaymentHandler extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
     	
+    	boolean	isSuccess = new Random().nextBoolean();
+    	
         HttpSession httpSession = request.getSession(false);
         User user = (User) httpSession.getAttribute("user");
-        List<CartItems> cartItems = (List<CartItems>) httpSession.getAttribute("cartItems");
+        List<CartItems> cartItems = (List<CartItems>) httpSession.getAttribute("cart");
 
         if (cartItems == null || cartItems.isEmpty()) {
             request.setAttribute("error", "Your cart is empty. Add items before checking out.");
@@ -88,29 +91,22 @@ public class PaymentHandler extends HttpServlet {
         }
 
         if (selectedCard.getBalance() < totalAmount) {
-            transactionDao.saveFailedTransaction(user.getUserId(), selectedCard.getCardId(), totalAmount);
+            transactionDao.saveFailedTransaction(user.getUserId(), selectedCard.getCardId(), totalAmount, isSuccess);
             request.setAttribute("error", "Failed to create order: insufficient balance");
             RequestDispatcher rd = request.getRequestDispatcher("/checkout.jsp");
             rd.forward(request, response);
             return;
         }
-
-        boolean deducted = cardDao.deductAmount(totalAmount, selectedCard.getCardId());
-        if (!deducted) {
-        	transactionDao.saveFailedTransaction(user.getUserId(), selectedCard.getCardId(), totalAmount);
-            request.setAttribute("error", "Failed to create order: insufficient balance");
-            request.getRequestDispatcher("/checkout.jsp").forward(request, response);
-            return;
-        }
-         
-        int transactionId = transactionDao.saveTransaction(selectedCard.getCardId(), user.getUserId(), totalAmount);
+        
+        
+        int transactionId = transactionDao.saveTransaction(selectedCard.getCardId(), user.getUserId(), totalAmount, isSuccess);
         boolean isTransactionSucceed = transactionDao.isTransactionSuccessfully(transactionId);
         
         // TODO
         if(isTransactionSucceed) {
-        	 orderDao.createOrder(cardId, transactionId, totalAmount);
+        	 orderDao.createOrder(user.getUserId(), transactionId, totalAmount);
         	 cartItems.clear();
-             httpSession.setAttribute("cartItems", cartItems);
+             httpSession.setAttribute("cart", cartItems);
 
              request.setAttribute("success", "Payment successful! Your order has been placed.");
              request.getRequestDispatcher("orders.jsp").forward(request, response);
@@ -118,7 +114,7 @@ public class PaymentHandler extends HttpServlet {
         }
         else {
         	request.setAttribute("error", "Payment Failed!");
-            request.getRequestDispatcher("orders.jsp").forward(request, response);
+            request.getRequestDispatcher("checkout.jsp").forward(request, response);
             return;
         }
         

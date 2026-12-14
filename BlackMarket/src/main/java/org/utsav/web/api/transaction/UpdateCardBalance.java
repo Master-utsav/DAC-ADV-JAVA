@@ -37,14 +37,14 @@ public class UpdateCardBalance extends HttpServlet {
             return;
         }
 
-        SessionFactory sessionFactory = (SessionFactory) getServletContext().getAttribute("sessionFactory");
+//        SessionFactory sessionFactory = (SessionFactory) getServletContext().getAttribute("hibernateFactory");
         RequestDispatcher dispatcher = request.getRequestDispatcher("/checkout.jsp");
 
-        if (sessionFactory == null) {
-            request.setAttribute("error", "Database connection unavailable.");
-            dispatcher.forward(request, response);
-            return;
-        }
+//        if (sessionFactory == null) {
+//            request.setAttribute("error", "Database connection unavailable.");
+//            dispatcher.forward(request, response);
+//            return;
+//        }
 
         try {
             int cardId = Integer.parseInt(request.getParameter("cardId"));

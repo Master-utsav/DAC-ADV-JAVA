@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "./hibernate-mapping-3.0.dtd" >
+<hibernate-mapping >
+	<class name="org.utsav.web.bean.Product" table="product">
+ 
+        <id name="productId" column="productid" type="int">
+            <generator class="increment"/>
+        </id>
+
+        <property name="productName" column="productname" type="string"/>
+        <property name="description" column="description" type="string"/>
+        <property name="price" type="double">
+		    <column name="price" sql-type="decimal(10,2)"/>
+		</property>
+
+        <property name="stock" column="stock" type="int"/>
+        <property name="imageUrl" column="imageurl" type="string"/>
+        <property name="categoryId" column="categoryid" type="int"/>
+        <property name="createdBy" column="createdby" type="int"/>
+        
+        <property name="createdAt" column="createdat" type="timestamp" update="false" generated="insert"/>
+
+    </class>
+
+    <query name="Product.findAll">
+        <![CDATA[SELECT objProduct FROM Product objProduct]]>
+    </query>
+
+    <query name="Product.findById">
+        <![CDATA[SELECT objProduct FROM Product objProduct WHERE objProduct.productId = ?1]]>
+    </query>
+    
+</hibernate-mapping>

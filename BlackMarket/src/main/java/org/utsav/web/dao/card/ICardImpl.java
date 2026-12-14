@@ -1,5 +1,6 @@
 package org.utsav.web.dao.card;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.hibernate.Session;
@@ -69,7 +70,7 @@ public class ICardImpl implements ICard {
 	@Override
 	public boolean removeCard(int cardId) {
 		try (Session session = factory.openSession()) {
-			int result = session.createNamedQuery("Card.removeById", Card.class)
+			int result = session.createNamedMutationQuery("Card.removeById")
 					.setParameter(1, cardId).executeUpdate();
 
 			return result > 0;
@@ -83,14 +84,13 @@ public class ICardImpl implements ICard {
 		if(price < 0) return false;
 		
 		try(Session session = factory.openSession()){
-			Query query = session.createNamedQuery("Card.addAmount", Card.class);
-			query.setParameter(1, price);
-			query.setParameter(2, cardId);
-			
-			Transaction tx = session.beginTransaction();
-			int result = query.executeUpdate();
-			tx.commit();
-			return result > 0;
+			session.beginTransaction();
+			int rowsUpdated = session.createNamedMutationQuery("Card.addAmount")
+					.setParameter(1, BigDecimal.valueOf(price))
+					.setParameter(2, cardId)
+					.executeUpdate();
+			session.getTransaction().commit();
+			return rowsUpdated > 0;
 		}
 		catch (RuntimeException e) {
 			throw new RuntimeException("Failed to add amount in the card: " + e.getMessage(), e);
@@ -102,14 +102,13 @@ public class ICardImpl implements ICard {
 		if(price < 0) return false;
 		
 		try(Session session = factory.openSession()){
-			Query query = session.createNamedQuery("Card.deductAmount", Card.class);
-			query.setParameter(1, price);
-			query.setParameter(2, cardId);
-			
-			Transaction tx = session.beginTransaction();
-			int result = query.executeUpdate();
-			tx.commit();
-			return result > 0;
+			session.beginTransaction();
+			int rowsUpdated = session.createNamedMutationQuery("Card.deductAmount")
+					.setParameter(1, BigDecimal.valueOf(price))
+					.setParameter(2, cardId)
+					.executeUpdate();
+			session.getTransaction().commit();
+			return rowsUpdated > 0;
 		}
 		catch (RuntimeException e) {
 			throw new RuntimeException("Failed to delete amount in the card: " + e.getMessage(), e);
