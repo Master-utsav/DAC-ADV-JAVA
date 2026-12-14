@@ -17,8 +17,6 @@
 	%>
 
     <h2>All Products</h2>
-
-    <!-- Retrieve the loaded list from the Servlet -->
     <jsp:useBean id="productList" type="java.util.List" scope="request" />
 
     <ul>

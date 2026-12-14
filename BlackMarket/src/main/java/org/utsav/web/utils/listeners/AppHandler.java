@@ -48,6 +48,7 @@ public class AppHandler implements ServletContextListener {
 	    }
 	    
 	    Configuration configuration = new Configuration();
+	    
 	    configuration.addAnnotatedClass(User.class);
 	    configuration.addAnnotatedClass(Product.class);
 	    configuration.addAnnotatedClass(Category.class);

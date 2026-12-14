@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib version="3.1" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-jsptaglibrary_3_1.xsd ">
+  <tlib-version>1.0</tlib-version>
+  <short-name>db</short-name>
+  
+  <tag>
+  	<display-name>connect</display-name>
+  	<name>connect</name>
+  	<tag-class>web.tags.Connect</tag-class>
+  	<body-content>JSP</body-content>
+  </tag>
+    <tag>
+  	<display-name>getusers</display-name>
+  	<name>getusers</name>
+  	<tag-class>web.tags.GetUser</tag-class>
+  	<body-content>JSP</body-content>
+  </tag>
+</taglib>
