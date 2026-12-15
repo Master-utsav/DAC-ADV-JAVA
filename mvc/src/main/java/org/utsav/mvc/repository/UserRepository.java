@@ -32,7 +32,7 @@ public class UserRepository {
     }
 
     public Optional<User> findByEmail(String email) {
-        String sql = "SELECT id, full_name, email, password_hash FROM users WHERE email = ?";
+        String sql = "SELECT * FROM users WHERE email = ?";
         try {
             User user = jdbcTemplate.queryForObject(sql, USER_ROW_MAPPER, email.toLowerCase().trim());
             return Optional.ofNullable(user);

@@ -11,6 +11,7 @@ public class WebAppInitializer implements WebApplicationInitializer {
 
 	@Override
 	public void onStartup(ServletContext servletContext) throws ServletException {
+		System.out.println("On start initializeer called");
 		AnnotationConfigWebApplicationContext applicationContext = new AnnotationConfigWebApplicationContext();
 	    applicationContext.setServletContext(servletContext);
 	    applicationContext.register(AppConfig.class);

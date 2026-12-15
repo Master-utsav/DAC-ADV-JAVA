@@ -26,7 +26,7 @@ public class ProductRepository {
     }
 
     public List<Product> findAll() {
-        String sql = "SELECT id, name, description, price, stock FROM products ORDER BY id";
+        String sql = "SELECT * FROM products ORDER BY id";
         return jdbcTemplate.query(sql, PRODUCT_ROW_MAPPER);
     }
 }

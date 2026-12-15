@@ -1,6 +1,5 @@
 package org.utsav.mvc.controller;
 
-
 import org.utsav.mvc.model.User;
 import org.utsav.mvc.service.AuthService;
 import jakarta.servlet.http.HttpSession;
@@ -23,9 +22,9 @@ public class AuthController {
 
     @GetMapping("/")
     public String home() {
-        return "redirect:/login";
+        return "redirect:/signup";
     }
- 
+
     @GetMapping("/signup")
     public String signupForm() {
         return "signup";
@@ -33,9 +32,9 @@ public class AuthController {
 
     @PostMapping("/signup")
     public String processSignup(
-            @RequestParam String fullName,
-            @RequestParam String email,
-            @RequestParam String password,
+            @RequestParam("fullName") String fullName,
+            @RequestParam("email") String email,
+            @RequestParam("password") String password,
             Model model
     ) {
         if (fullName.isBlank() || email.isBlank() || password.length() < 6) {
@@ -47,11 +46,14 @@ public class AuthController {
             model.addAttribute("error", "An account with that email already exists.");
             return "signup";
         }
-        return "redirect:/login?registered";
+        return "redirect:/login?registered=true";
     }
 
     @GetMapping("/login")
-    public String loginForm(@RequestParam(required = false) String registered, Model model) {
+    public String loginForm(
+            @RequestParam(name = "registered", required = false) String registered,
+            Model model
+    ) {
         if (registered != null) {
             model.addAttribute("message", "Account created. Please sign in.");
         }
@@ -60,8 +62,8 @@ public class AuthController {
 
     @PostMapping("/login")
     public String processLogin(
-            @RequestParam String email,
-            @RequestParam String password,
+            @RequestParam("email") String email,
+            @RequestParam("password") String password,
             HttpSession session,
             Model model
     ) {

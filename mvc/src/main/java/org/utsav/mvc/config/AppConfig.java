@@ -1,25 +1,35 @@
 package org.utsav.mvc.config;
 
+import java.sql.SQLException;
+
 import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
+
 import org.springframework.core.env.Environment;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+
 import org.springframework.web.servlet.ViewResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.view.InternalResourceViewResolver;
 
+import com.mysql.cj.jdbc.MysqlDataSource;
+
+
 @Configuration
 @ComponentScan(basePackages = {"org.utsav.mvc"})
 @PropertySource("classpath:application.properties")
+//@PropertySource("classpath:production.properties")
 @EnableWebMvc
 public class AppConfig implements WebMvcConfigurer {
 	
@@ -28,6 +38,7 @@ public class AppConfig implements WebMvcConfigurer {
 	
 	@Bean
     public ViewResolver viewResolver() {
+		System.out.println("Resolver called");
         InternalResourceViewResolver resolver = new InternalResourceViewResolver();
         resolver.setPrefix("/WEB-INF/views/");
         resolver.setSuffix(".jsp");
@@ -36,8 +47,9 @@ public class AppConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+    	System.out.println("resource handler called");
         registry.addResourceHandler("/css/**")
-                .addResourceLocations("classpath:/css/");
+                .addResourceLocations("/css/");
     }
 
     @Bean
@@ -47,6 +59,8 @@ public class AppConfig implements WebMvcConfigurer {
     		@Value("${spring.datasource.username}") String username,
     		@Value("${spring.datasource.password}") String password) {
     	
+    	System.out.println(url);
+    	System.out.println("datasoruce called");
         DriverManagerDataSource ds = new DriverManagerDataSource();
         ds.setDriverClassName(driverClassName);
         ds.setUrl(url);
@@ -54,6 +68,24 @@ public class AppConfig implements WebMvcConfigurer {
         ds.setPassword(password);
         return ds;
     }
+    
+//    @Bean
+//    public MysqlDataSource dataSource(@Value("${spring.datasource.host}") String host,
+//            @Value("${spring.datasource.port}") int port,
+//            @Value("${spring.datasource.name}") String name,
+//            @Value("${spring.datasource.user}") String user,
+//            @Value("${spring.datasource.password}") String password) throws SQLException {
+//
+//        MysqlDataSource mysqlDataSource = new MysqlDataSource();
+//        mysqlDataSource.setServerName(host);
+//        mysqlDataSource.setPortNumber(port);
+//        mysqlDataSource.setDatabaseName(name);
+//        mysqlDataSource.setUser(user);
+//        mysqlDataSource.setPassword(password);
+//        mysqlDataSource.setSslMode("VERIFY_IDENTITY");
+//        
+//        return mysqlDataSource;
+//    }
 
     @Bean
     public JdbcTemplate jdbcTemplate(DataSource dataSource) {
