@@ -1,0 +1,376 @@
+:root {
+    --stripe-blurple: #635bff;
+    --stripe-blurple-hover: #5248e5;
+    --stripe-navy: #0a2540;
+    --stripe-slate: #425466;
+    --stripe-muted: #697386;
+    --stripe-bg: #f6f9fc;
+    --stripe-surface: #ffffff;
+    --stripe-border: #e3e8ee;
+    --stripe-danger-bg: #fff5f5;
+    --stripe-danger-text: #cd3d64;
+    --stripe-danger-border: #f8d7da;
+    --stripe-success-bg: #edfdf6;
+    --stripe-success-text: #0e6245;
+    --stripe-success-border: #bbf7d0;
+    --stripe-warn-bg: #fffbeb;
+    --stripe-warn-text: #b45309;
+    --shadow-card: 0 15px 35px rgba(50, 50, 93, 0.08), 0 5px 15px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 2px 5px rgba(50, 50, 93, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--stripe-bg);
+    color: var(--stripe-navy);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* Subtle Stripe-style diagonal accent band on auth pages */
+.auth-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background:
+        linear-gradient(170deg, #ffffff 0%, #f6f9fc 48%, #eef2f9 48.2%, #f6f9fc 100%);
+}
+
+.brand-mark {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--stripe-navy);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--stripe-blurple);
+    display: inline-block;
+}
+
+/* Auth Card */
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--stripe-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 40px 44px;
+    border: 1px solid rgba(227, 232, 238, 0.7);
+}
+
+.auth-card h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--stripe-navy);
+    margin-bottom: 6px;
+}
+
+.auth-subtitle {
+    font-size: 14px;
+    color: var(--stripe-muted);
+    margin-bottom: 28px;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--stripe-slate);
+    margin-bottom: 6px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 15px;
+    color: var(--stripe-navy);
+    background-color: var(--stripe-surface);
+    border: 1px solid var(--stripe-border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--stripe-blurple);
+    box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.18);
+}
+
+.form-hint {
+    font-size: 12px;
+    color: var(--stripe-muted);
+    margin-top: 5px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 18px;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: var(--stripe-blurple);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background-color: var(--stripe-blurple-hover);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-secondary {
+    background-color: var(--stripe-surface);
+    color: var(--stripe-slate);
+    border: 1px solid var(--stripe-border);
+    padding: 8px 14px;
+    font-size: 13px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.btn-secondary:hover {
+    color: var(--stripe-navy);
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+}
+
+/* Alerts */
+.alert {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+}
+
+.alert-error {
+    background-color: var(--stripe-danger-bg);
+    color: var(--stripe-danger-text);
+    border-color: var(--stripe-danger-border);
+}
+
+.alert-success {
+    background-color: var(--stripe-success-bg);
+    color: var(--stripe-success-text);
+    border-color: var(--stripe-success-border);
+}
+
+.auth-footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--stripe-slate);
+}
+
+.auth-footer a {
+    color: var(--stripe-blurple);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    color: var(--stripe-navy);
+}
+
+/* Dashboard / Products Layout */
+.navbar {
+    background: var(--stripe-surface);
+    border-bottom: 1px solid var(--stripe-border);
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .brand-mark {
+    margin-bottom: 0;
+    font-size: 19px;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-meta {
+    text-align: right;
+    line-height: 1.25;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--stripe-navy);
+    display: block;
+}
+
+.user-email {
+    font-size: 12px;
+    color: var(--stripe-muted);
+}
+
+.container {
+    max-width: 1080px;
+    margin: 36px auto;
+    padding: 0 24px;
+}
+
+.page-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--stripe-navy);
+}
+
+.item-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--stripe-muted);
+    background: #eaf0f6;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* Data Table Card */
+.table-card {
+    background: var(--stripe-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--stripe-border);
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table thead th {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--stripe-muted);
+    background-color: #f8fafc;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--stripe-border);
+}
+
+.data-table tbody td {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--stripe-slate);
+    border-bottom: 1px solid var(--stripe-border);
+    vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+    background-color: #fafcfe;
+}
+
+.col-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    color: var(--stripe-muted);
+}
+
+.col-name {
+    font-weight: 600;
+    color: var(--stripe-navy);
+}
+
+.col-price {
+    font-weight: 600;
+    color: var(--stripe-navy);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Stock Badges */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+.badge-in-stock {
+    background-color: var(--stripe-success-bg);
+    color: var(--stripe-success-text);
+}
+
+.badge-low-stock {
+    background-color: var(--stripe-warn-bg);
+    color: var(--stripe-warn-text);
+}
+
+.badge-out-stock {
+    background-color: var(--stripe-danger-bg);
+    color: var(--stripe-danger-text);
+}
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 28px 24px;
+    }
+    .navbar {
+        padding: 0 16px;
+    }
+    .user-meta {
+        display: none;
+    }
+}
