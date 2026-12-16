@@ -1,16 +1,31 @@
 package org.utsav.mvc.repository;
 
+import org.springframework.core.env.Environment;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import org.utsav.mvc.model.Product;
 
+import jakarta.annotation.PostConstruct;
+
 import java.util.List;
 
 @Repository
 public class ProductRepository {
-
+    
+	@Autowired
     private final JdbcTemplate jdbcTemplate;
+	
+	@Autowired
+	private Environment env;
+	
+	private String getAllOrders;
+	
+	@PostConstruct
+	public void init() {
+		getAllOrders = env.getProperty("sql.getAllCategory");
+	}
 
     private static final RowMapper<Product> PRODUCT_ROW_MAPPER = (rs, rowNum) -> new Product(
             rs.getLong("id"),
@@ -26,7 +41,6 @@ public class ProductRepository {
     }
 
     public List<Product> findAll() {
-        String sql = "SELECT * FROM products ORDER BY id";
-        return jdbcTemplate.query(sql, PRODUCT_ROW_MAPPER);
+        return jdbcTemplate.query(getAllOrders, PRODUCT_ROW_MAPPER);
     }
 }
